@@ -20,6 +20,14 @@
     '';
     installPhase = "touch $out";
   });
+  test-footnotes = buildJekyll.overrideAttrs (_: {
+    name = "test-footnotes";
+    buildPhase = ''
+      unset BUNDLE_PATH
+      ${jekyllEnv}/bin/bundler exec -- ruby test/footnotes_test.rb
+    '';
+    installPhase = "touch $out";
+  });
   test-relative-links = buildJekyll.overrideAttrs (_: {
     name = "test-relative-links";
     buildPhase = ''

@@ -140,6 +140,13 @@ in `_posts/`:
 Reference-style links and `#section` anchors work too. For generated URLs such
 as `/feed.xml`, use `{{ '/feed.xml' | relative_url }}`.
 
+### Footnotes
+
+Indent footnote continuation lines with four spaces or a tab. Use a blank line
+before body text after a footnote definition. The
+[`strict_footnotes`](./_plugins/strict_footnotes.rb) plugin fails the build if a
+continuation line can appear outside the footnote.
+
 [0]: https://jekyllrb.com
 [1]: https://nixos.org
 [2]: https://nixos.wiki/wiki/Flakes
