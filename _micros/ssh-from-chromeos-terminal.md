@@ -8,7 +8,7 @@ related:
 ---
 
 ChromeOS allows SSH authentication through either the built-in Terminal
-application or the [Secure Shell extension]([0]). The way this works is pretty
+application or the [Secure Shell extension][0]. The way this works is pretty
 cool! An "HTML terminal", named [`hterm`][1] provides the terminal emulator.
 An SSH client does the rest.
 
@@ -35,7 +35,7 @@ to pick `nassh` through the `--ssh-client-version=pnacl` relay server
 
 Now things get messy. I generate my [SSH identities on a
 YubiKey](../_posts/2025-06-26-yubikey-agent.md). Terminal and Secure Shell
-[support][6] YubiKeys thanks to the [Smart Card Connector]([7]) app and the
+[support][6] YubiKeys thanks to the [Smart Card Connector][7] app and the
 `--ssh-agent=gsc` relay option.
 
 Unfortunately, `wassh` never worked for me on this configuration, failing with
@@ -69,9 +69,9 @@ TypeError: onSuccess is not a function
 
 Through some JavaScript abominations and Chrome local overrides, I managed to
 work around one JavaScript issue after the other. Then, a [helpful
-answer]([8])
+answer][8]
 on the `chromium-hterm` Google Group pointed me to a [stale pending
-change]([9]) that
+change][9] that
 fixes the issue. I applied it to the overrides and verified that it works.
 
 #### Profit?
