@@ -24,8 +24,8 @@ As ChromeOS 161[^even_versions] reaches the stable channel, you can use the
 talked about it](ssh-from-chromeos-terminal.md) last year).
 
 [^even_versions]: Technically, we'll need to wait for 162 because only even
-  versions make it to stable in ChromeOS. This will likely take a couple
-  of months.
+    versions make it to stable in ChromeOS. This will likely take a couple
+    of months.
 
 [0]: https://issuetracker.google.com/issues/596817952
 [1]: https://chromewebstore.google.com/detail/smart-card-connector/khpfeaanjngmcnplbdlpegiifgpfgdco
