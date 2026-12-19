@@ -19,9 +19,9 @@ a passkey in ChromeOS while attached. It gives Linux users more control at a
 slight UX cost (because you'll need to detach the key from Linux to use it as a
 passkey).
 
-As ChromeOS 161 [^even_versions] reaches the stable channel, you can use the
+As ChromeOS 161[^even_versions] reaches the stable channel, you can use the
 [Smart Card Connector][1] to [SSH from the Terminal][2] into Baguette (as [we
-talked about it](_micros/ssh-from-chromeos-terminal.md) last year).
+talked about it](ssh-from-chromeos-terminal.md) last year).
 
 [^even_versions]: Technically, we'll need to wait for 162 because only even
   versions make it to stable in ChromeOS. This will likely take a couple
