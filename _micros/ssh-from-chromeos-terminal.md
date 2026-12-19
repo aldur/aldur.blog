@@ -8,11 +8,9 @@ related:
 ---
 
 ChromeOS allows SSH authentication through either the built-in Terminal
-application or the [Secure Shell
-extension](https://chromewebstore.google.com/detail/secure-shell/iodihamcpbpeioajjeobimgagajmlibd).
-The way this works is pretty cool! An "HTML terminal", named
-[`hterm`](https://chromium.googlesource.com/apps/libapps/+/HEAD/hterm)
-provides the terminal emulator. An SSH client does the rest.
+application or the [Secure Shell extension]([0]). The way this works is pretty
+cool! An "HTML terminal", named [`hterm`][1] provides the terminal emulator.
+An SSH client does the rest.
 
 #### A tale of two clients
 
@@ -22,26 +20,23 @@ browser?
 Here is where things get complicated:
 
 - Back in the day, the SSH client was
-  [`nassh`](https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh), an
+  [`nassh`][2], an
   SSH client built for Chrome's Native Client
-  ([NaCl](https://developer.chrome.com/docs/native-client)).
+  ([NaCl][3]).
 - In 2020, NaCl has been deprecated in favor of WASM.
-  [`wassh`](https://chromium.googlesource.com/apps/libapps/+/HEAD/wassh/),
+  [`wassh`][4],
   a WASM SSH client, replaced `nassh`.
 
 Secure Shell and the Terminal will default to the newer `wassh`, unless forced
 to pick `nassh` through the `--ssh-client-version=pnacl` relay server
-[option](https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/options.md).
+[option][5].
 
 #### YubiKey support
 
-Now things get messy. I generate my
-[SSH identities on a YubiKey](../_posts/2025-06-26-yubikey-agent.md). Terminal
-and Secure Shell
-[support](https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md)
-YubiKeys thanks to the [Smart Card
-Connector](https://chromewebstore.google.com/detail/smart-card-connector/khpfeaanjngmcnplbdlpegiifgpfgdco)
-app and the `--ssh-agent=gsc` relay option.
+Now things get messy. I generate my [SSH identities on a
+YubiKey](../_posts/2025-06-26-yubikey-agent.md). Terminal and Secure Shell
+[support][6] YubiKeys thanks to the [Smart Card Connector]([7]) app and the
+`--ssh-agent=gsc` relay option.
 
 Unfortunately, `wassh` never worked for me on this configuration, failing with
 the following error:
@@ -74,9 +69,9 @@ TypeError: onSuccess is not a function
 
 Through some JavaScript abominations and Chrome local overrides, I managed to
 work around one JavaScript issue after the other. Then, a [helpful
-answer](https://groups.google.com/a/chromium.org/g/chromium-hterm/c/hO3-iwRQ0tI/m/7Eo8RtSIAQAJ)
+answer]([8])
 on the `chromium-hterm` Google Group pointed me to a [stale pending
-change](https://chromium-review.googlesource.com/c/apps/libapps/+/6232681) that
+change]([9]) that
 fixes the issue. I applied it to the overrides and verified that it works.
 
 #### Profit?
@@ -97,7 +92,17 @@ It _might_ be possible to make things less wonky by packaging a patched version
 of the Secure Shell extension and using it, but I have not tried that. But that
 might be just a temporary stopgap: ChromeOS will be deprecating Chrome Apps,
 including the Smart Card Connector. Instead, I think that a better solution can
-now just rely on
-[Fido2](https://fidoalliance.org/fido2-2/fido2-web-authentication-webauthn/)
-for SSH. That would allow re-using the browser support for WebAuthn and remove
-the need for the connector altogether.
+now just rely on [Fido2][10] for SSH. That would allow re-using the browser
+support for WebAuthn and remove the need for the connector altogether.
+
+[0]: https://chromewebstore.google.com/detail/secure-shell/iodihamcpbpeioajjeobimgagajmlibd
+[1]: https://chromium.googlesource.com/apps/libapps/+/HEAD/hterm
+[2]: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh
+[3]: https://developer.chrome.com/docs/native-client
+[4]: https://chromium.googlesource.com/apps/libapps/+/HEAD/wassh/
+[5]: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/options.md
+[6]: https://chromium.googlesource.com/apps/libapps/+/HEAD/nassh/docs/hardware-keys.md
+[7]: https://chromewebstore.google.com/detail/smart-card-connector/khpfeaanjngmcnplbdlpegiifgpfgdco
+[8]: https://groups.google.com/a/chromium.org/g/chromium-hterm/c/hO3-iwRQ0tI/m/7Eo8RtSIAQAJ
+[9]: https://chromium-review.googlesource.com/c/apps/libapps/+/6232681
+[10]: https://fidoalliance.org/fido2-2/fido2-web-authentication-webauthn/
