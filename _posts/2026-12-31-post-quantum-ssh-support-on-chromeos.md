@@ -3,6 +3,8 @@ title: 'Latch: Post-quantum SSH support on ChromeOS'
 excerpt: >
   An SSH agent extension for post-quantum YubiKey signatures.
 tags: [ChromeOS]
+redirect_from:
+  - /latch
 related:
   - _posts/2025-06-26-yubikey-agent.md
   - _micros/ssh-from-chromeos-terminal.md
