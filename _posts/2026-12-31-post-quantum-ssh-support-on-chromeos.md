@@ -53,6 +53,13 @@ the channel between the hardware and the SSH agent.
       enabled in the extension and makes touch notifications play nicely with
       ChromeOS.
 
+<p align="center" markdown="1">
+<picture class="text-align-center" markdown="1">
+  <img src="{% link images/latch.svg %}" alt="A diagram showing ChromeOS' Terminal and Secure Shell talking over the SSH agent protocol to yubikey-agent compiled to WASM inside the Latch extension, which talks over PC/SC to the Smart Card Connector and over USB to a YubiKey's PIV slots." class="centered inverted">
+</picture>
+<small>A look under the hood at how to enable PQ signatures in ChromeOS.</small>
+</p>
+
 I deliberately kept things as small as possible and leveraged
 existing, battle-tested components. The result is in [this repository][5],
 which includes the extension's source code and the WASM glue. I have also
