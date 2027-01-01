@@ -218,7 +218,6 @@ goodies and growth if the occasion comes (e.g., a custom domain or the addition
 of web workers). Also, if the need for a migration arises again, Cloudflare
 will provide better flexibility: HTTP [redirects][7] and [headers][8].
 
-#### Footnotes
 
 [^censorship]:
     There are downsides too, of course, as this _centralizes_ the

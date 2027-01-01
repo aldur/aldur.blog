@@ -93,7 +93,6 @@ infinity.
 
 That's all for this time, thank you for reading! 👋
 
-#### Footnotes
 
 [^signifier]: Technically, it is a _signifier_.
 

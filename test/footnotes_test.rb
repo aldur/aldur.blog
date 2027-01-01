@@ -4,6 +4,7 @@ require "jekyll"
 require "tmpdir"
 require "fileutils"
 require_relative "../_plugins/strict_footnotes"
+require_relative "../_plugins/footnotes_header"
 
 Dir.mktmpdir("footnotes-") do |root|
   sources = ["_posts/2020-01-01-post.md", "_micros/micro.md", "_guides/guide.md", "pages/page.md"]
@@ -90,6 +91,46 @@ Dir.mktmpdir("footnotes-") do |root|
     write.call(sources.first, content)
     build.call
   end
+
+  find_doc = lambda do |built_site, path|
+    (built_site.pages + built_site.docs_to_write).find { |item| item.path.end_with?(path) }
+  end
+
+  # Automatically add the footnotes header only when footnotes are rendered.
+  write.call(sources.first, "Text[^note].\n\n[^note]: A single line.\n")
+  built = build.call
+  output = find_doc.call(built, sources.first).output
+  unless output.scan(%r{<h4 id="footnotes">Footnotes</h4>}).size == 1 &&
+         output.include?("<h4 id=\"footnotes\">Footnotes</h4>\n\n<div class=\"footnotes\"")
+    raise "Expected automatic footnotes header in #{sources.first}, got:\n#{output}"
+  end
+
+  # Do not add a header when there are no footnotes.
+  write.call(sources.first, "Just body text without footnotes.\n")
+  built = build.call
+  output = find_doc.call(built, sources.first).output
+  raise "Unexpected footnotes header without footnotes" if output.include?("Footnotes")
+
+  # Do not add a header when a footnote is defined but never referenced.
+  write.call(sources.first, "Body text without references.\n\n[^unused]: Unused footnote.\n")
+  built = build.call
+  output = find_doc.call(built, sources.first).output
+  raise "Unexpected footnotes header for unused footnote" if output.include?("Footnotes")
+
+  # Do not duplicate an existing footnotes header.
+  ["#### Footnotes", "## Footnotes"].each do |heading|
+    write.call(sources.first, "Text[^note].\n\n#{heading}\n\n[^note]: A single line.\n")
+    built = build.call
+    output = find_doc.call(built, sources.first).output
+    headings = output.scan(%r{<h[1-6][^>]*>\s*Footnotes\s*</h[1-6]>}i)
+    raise "Expected single footnotes header for #{heading}, got #{headings.size}" unless headings.size == 1
+  end
+
+  # Do not modify non-Markdown documents.
+  File.write(File.join(root, "footnotes.html"), "#{front_matter}<div class=\"footnotes\" role=\"doc-endnotes\"></div>\n")
+  built = build.call
+  html_output = find_doc.call(built, "footnotes.html").output
+  raise "Unexpected footnotes header in HTML document" if html_output.include?("Footnotes")
 end
 
 puts "Footnote regression checks passed."

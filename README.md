@@ -142,6 +142,9 @@ as `/feed.xml`, use `{{ '/feed.xml' | relative_url }}`.
 
 ### Footnotes
 
+The [`footnotes_header`](./_plugins/footnotes_header.rb) plugin automatically
+adds a `Footnotes` heading when a document renders footnotes.
+
 Indent footnote continuation lines with four spaces or a tab. Use a blank line
 before body text after a footnote definition. The
 [`strict_footnotes`](./_plugins/strict_footnotes.rb) plugin fails the build if a

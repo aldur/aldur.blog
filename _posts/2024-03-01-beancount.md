@@ -135,7 +135,6 @@ get in touch, I'd love to hear them.
 
 Thank you for reading! 'til next time! 👋
 
-#### Footnotes
 
 [^poetry_nix]:
     `poetry` makes is easy to manage dependencies while

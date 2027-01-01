@@ -152,6 +152,5 @@ NixOS seems like a deep rabbit hole to explore.
 site.author.email }}) if you'd like to comment, discuss, or just say hi. Until
 next time!
 
-#### Footnotes
 
 [0]: https://github.com/nix-community/preservation

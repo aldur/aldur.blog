@@ -209,7 +209,6 @@ Thank you for reading and 'til next time! 👋
     included) is mine. Writing is thinking and I don't see the point in having
     the LLM think for me.
 
-#### Footnotes
 
 [0]: https://qwen.ai/blog?id=qwen3.5
 [1]: https://man.freebsd.org/cgi/man.cgi?query=sandbox-exec&sektion=1&manpath=macOS+26.3

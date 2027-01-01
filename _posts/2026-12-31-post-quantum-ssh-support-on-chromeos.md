@@ -83,7 +83,6 @@ I have also enabled private security advisories on the GitHub repository.
 
 Happy New Year, y'all! 🎆
 
-#### Footnotes
 
 [0]: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/
 [1]: https://chromewebstore.google.com/detail/latch-%E2%80%94-ssh-agent-for-chr/emfmloecdlanifhnlagbceeegpgccngi
