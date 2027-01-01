@@ -159,7 +159,6 @@ decision, is instead an argument for another post.
 Thanks for bearing with me through my ramblings. I would love hearing your
 thoughts about all this! 'til next time! 👋
 
-#### Footnotes
 
 [^price]:
     I have seen therapies lasting one to two years quoted 25k USD.

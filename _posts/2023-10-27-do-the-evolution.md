@@ -552,7 +552,6 @@ In 1975, Gale and Eaves showed through computer simulation (!) that "retaliator"
 is in fact not an ESS. A "dove" in a population of "retaliator" behaves like a
 "retaliator" and, therefore, can invade it.
 
-## Footnotes
 
 [^40th]: 40th Anniversary edition, published by Oxford Landmark Science.
 [^doves]:

@@ -148,7 +148,6 @@ to re-select it).
 But today was long enough, let's call it a day. Thank you for reading and
 welcome to my new digital garden 🪴
 
-#### Footnotes
 
 [^rss]:
     Last I checked, I thought that nobody subscribed to the RSS feed. Then I

@@ -101,7 +101,6 @@ triggered some traffic and an email from Google, informing me that I can monitor
 incoming traffic from the console. Alas, as of February 2024, the console shows
 little traffic but has not picked up any page in the index yet.
 
-#### Footnotes
 
 [^analytics]:
     Unless you use Google Analytics. In that case, I expect that the analytics

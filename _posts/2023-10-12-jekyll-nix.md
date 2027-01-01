@@ -168,7 +168,6 @@ I'll show myself to the door. 'til next time! 👋
 
 </div>
 
-#### Footnotes
 
 [^gem]: Truth to be told, I didn't try too hard to fix this.
 [^bundix]:

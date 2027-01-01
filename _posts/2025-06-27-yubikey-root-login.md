@@ -174,6 +174,5 @@ code is written in C, its last commit was a few years ago, and it is [not
 hard](https://github.com/NixOS/nixpkgs/issues/31611) to configure it so that
 public keys are user-writable and render the system insecure. Use it with care!
 
-#### Footnotes
 
 [^shared_kernel]: Yes, I am aware of the perils of a shared kernel and its exploits.

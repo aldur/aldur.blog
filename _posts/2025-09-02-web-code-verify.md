@@ -184,7 +184,6 @@ your threat model more explicitly and weight the associated trade-offs. If you
 have thoughts about all this, I would love to hear them and chat about it.
 Please, reach out! Meanwhile, thank you for reading and see you next time! 👋
 
-#### Footnotes
 
 [0]: https://nvd.nist.gov/vuln/detail/CVE-2025-6558
 [1]: https://faq.whatsapp.com/1210420136490135/?cms_platform=web

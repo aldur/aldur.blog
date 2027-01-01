@@ -41,7 +41,6 @@ single quotes. To fix that:
 
 [0]: https://iterm2.com/documentation-smart-selection.html
 
-#### Footnotes
 
 [^double_click]:
     By default is configured to smart-select on quadruple-click,
